@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Marely ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ff4d6d,#ff758c,#ff7eb3);
+    color:white;
+    overflow:hidden;
+}
+
+section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:4.2em;
+    text-shadow:0 0 30px rgba(255,255,255,.9);
+}
+
+.big{font-size:1.7em;margin-top:25px}
+
+.btn{
+    margin-top:20px;
+    padding:15px 45px;
+    border:none;
+    border-radius:50px;
+    font-size:1.05em;
+    background:white;
+    color:#ff4d6d;
+    cursor:pointer;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+    transition:.3s;
+}
+.btn:hover{transform:scale(1.12)}
+
+.secondary{
+    background:rgba(255,255,255,.2);
+    color:white;
+}
+
+.heart{
+    position:fixed;
+    width:18px;
+    height:18px;
+    background:red;
+    transform:rotate(45deg);
+    animation:float 6s linear infinite;
+}
+.heart::before,.heart::after{
+    content:'';
+    position:absolute;
+    width:18px;
+    height:18px;
+    background:red;
+    border-radius:50%;
+}
+.heart::before{top:-9px}
+.heart::after{left:-9px}
+
+@keyframes float{
+    0%{bottom:-10vh;opacity:0}
+    20%{opacity:1}
+    100%{bottom:110vh;opacity:0}
+}
+
+/* GALERÍA */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    margin-top:35px;
+}
+.gallery img{
+    width:100%;
+    border-radius:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,.6);
+    transition:.4s;
+}
+.gallery img:hover{transform:scale(1.08)}
+
+/* FUEGOS */
+.firework{
+    position:fixed;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    animation:explode 1.4s ease-out forwards;
+}
+@keyframes explode{
+    from{transform:scale(1);opacity:1}
+    to{transform:scale(30);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<section id="intro">
+    <h1>Marely ❤️</h1>
+    <p class="big">Esto no es una página…<br>es lo que siento por ti.</p>
+
+    <button class="btn" onclick="playMusic()">🎶 Reproducir música</button>
+    <button class="btn secondary" onclick="start()">Empezar 💖</button>
+</section>
+
+<section id="contador" style="display:none">
+    <h1>Nuestra historia ⏳</h1>
+    <p id="days" class="big"></p>
+
+    <a href="carta.pdf" download>
+        <button class="btn">📄 Descargar mi carta</button>
+    </a>
+
+    <button class="btn secondary" onclick="goFotos()">Continuar ✨</button>
+</section>
+
+<section id="fotos" style="display:none">
+    <h1>Nosotros 💕</h1>
+    <div class="gallery">
+        <img src="foto1.jpg">
+        <img src="foto2.jpg">
+        <img src="foto3.jpg">
+    </div>
+    <button class="btn" onclick="goGame()">Siguiente 😏</button>
+</section>
+
+<section id="game" style="display:none">
+    <h1>Mini juego 😈</h1>
+    <p class="big">Jonathan sin Marely es…</p>
+    <button class="btn" onclick="wrong()">El mismo</button>
+    <button class="btn" onclick="wrong()">Normal</button>
+    <button class="btn" onclick="correct()">Nada ❤️</button>
+    <p id="respuesta"></p>
+</section>
+
+<section id="question" style="display:none">
+    <h1>Una pregunta 💍</h1>
+    <p class="big">¿Quieres seguir esta historia conmigo?</p>
+    <button class="btn" onclick="yes()">Sí 💖</button>
+</section>
+
+<section id="final" style="display:none">
+    <h1>Para siempre ♾️</h1>
+    <p class="big">
+        Gracias por elegirme.<br>
+        Yo te elijo todos los días.
+    </p>
+    <p style="margin-top:30px;font-size:1.4em">— Jonathan</p>
+    <button class="btn" onclick="restart()">Volver a empezar 🔁</button>
+</section>
+
+<script>
+const startDate = new Date("2025-31-10"); // 👈 CAMBIA LA FECHA REAL
+
+function playMusic(){
+    document.getElementById("music").play();
+}
+
+function start(){
+    intro.style.display="none";
+    contador.style.display="flex";
+    updateDays();
+}
+
+function updateDays(){
+    const diff = new Date() - startDate;
+    days.innerText = `Llevamos ${Math.floor(diff/86400000)} días juntos ❤️`;
+}
+
+function goFotos(){contador.style.display="none";fotos.style.display="flex";}
+function goGame(){fotos.style.display="none";game.style.display="flex";}
+function wrong(){respuesta.innerText="Nope 😌 intenta otra";}
+function correct(){game.style.display="none";question.style.display="flex";}
+
+function yes(){
+    question.style.display="none";
+    final.style.display="flex";
+
+    if(navigator.vibrate){
+        navigator.vibrate([200,100,200,100,400]);
+    }
+
+    for(let i=0;i<30;i++){
+        setTimeout(firework, i*120);
+    }
+}
+
+function firework(){
+    const f=document.createElement("div");
+    f.className="firework";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*100+"vh";
+    f.style.background=`hsl(${Math.random()*360},100%,70%)`;
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1400);
+}
+
+function heart(){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+}
+setInterval(heart,260);
+
+function restart(){location.reload();}
+</script>
+
+</body>
+</html>
